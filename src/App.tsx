@@ -1,9 +1,9 @@
-import { Refine, WelcomePage } from "@refinedev/core";
+import { Refine } from "@refinedev/core";
 
 function App() {
   return (
     <Refine>
-      <WelcomePage />
+      Holla Mundo
     </Refine>
   );
 }

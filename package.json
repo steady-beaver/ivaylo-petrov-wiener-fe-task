@@ -11,10 +11,18 @@
     "start": "refine start"
   },
   "dependencies": {
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/lab": "^7.0.1-beta.21",
+    "@mui/material": "^7.3.7",
+    "@mui/x-data-grid": "^8.27.0",
     "@refinedev/cli": "^2.16.51",
     "@refinedev/core": "^5.0.9",
+    "@refinedev/mui": "^8.0.0",
+    "@refinedev/react-hook-form": "^5.0.4",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "react-hook-form": "^7.71.1"
   },
   "devDependencies": {
     "@types/node": "^20",
