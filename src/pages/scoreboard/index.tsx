@@ -1,0 +1,1 @@
+export { ScoreboardList } from "./list";

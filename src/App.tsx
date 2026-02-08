@@ -1,7 +1,7 @@
 import { Refine } from "@refinedev/core";
-import dataProvider from "@refinedev/simple-rest";
 import routerProvider, { NavigateToResource } from "@refinedev/react-router";
 import { BrowserRouter, Route, Routes, Outlet } from "react-router";
+import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
 
 import {
   ThemedLayout,
@@ -14,7 +14,7 @@ import CssBaseline from "@mui/material/CssBaseline";
 import GlobalStyles from "@mui/material/GlobalStyles";
 import { ThemeProvider } from "@mui/material/styles";
 
-import { ProductList, ProductShow, ProductEdit, ProductCreate } from "./pages/products";
+import { ScoreboardList } from "./pages/scoreboard";
 
 export default function App() {
   return (
@@ -25,22 +25,16 @@ export default function App() {
         <RefineSnackbarProvider>
           <Refine
             routerProvider={routerProvider}
-            dataProvider={dataProvider("https://api.fake-rest.refine.dev")}
             notificationProvider={useNotificationProvider}
             resources={[
               {
-                name: "products",
-                list: "/products",
-                show: "/products/:id",
-                edit: "/products/:id/edit",
-                create: "/products/create",
-                meta: {
-                  canDelete: true,
-                },
+                name: "scoreboard",
+                list: "/scoreboard",
               },
             ]}
             options={{
               syncWithLocation: true,
+              disableTelemetry: true,
             }}
           >
             <Routes>
@@ -51,16 +45,12 @@ export default function App() {
                   </ThemedLayout>
                 }
               >
-                <Route index element={<NavigateToResource resource="products" />} />
-                <Route path="/products" element={<Outlet />}>
-                  <Route index element={<ProductList />} />
-                  <Route path="create" element={<ProductCreate />} />
-                  <Route path=":id" element={<ProductShow />} />
-                  <Route path=":id/edit" element={<ProductEdit />} />
-                </Route>
+                <Route index element={<NavigateToResource resource="scoreboard" />} />
+                <Route path="/scoreboard" element={<ScoreboardList />} />
                 <Route path="*" element={<ErrorComponent />} />
               </Route>
             </Routes>
+            <ReactQueryDevtools initialIsOpen={false} />
           </Refine>
         </RefineSnackbarProvider>
       </ThemeProvider>
