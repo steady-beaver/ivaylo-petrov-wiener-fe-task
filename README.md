@@ -146,15 +146,32 @@ Refine handles:
 - **Resources**: Dynamic resource registration based on league selection
 - **Notifications**: Snackbar-based notification system
 
-### Styling Architecture
+### Styling
 
-**Hybrid approach** combining Material-UI's theming system with Emotion:
+Hybrid approach combining Material-UI's theming system with Emotion:
 
 - **MUI Theme**: `RefineThemes.Blue` applied globally via `ThemeProvider`
 - **Inline `sx` Prop**: Quick, responsive styling for most components
 - **Centralized `.styles.ts` Files**: Typed `SxProps<Theme>` objects for complex components (e.g., `TeamDetails.styles.ts`)
 - **Emotion Styled Components**: Custom components like `LeagueCard` using `styled()` API
 - **Responsive Design**: Views are adjusted to be functional on mobile devices and `Container` component is applied for centering content on large screens
+
+## 🧪 Testing
+
+### Testing Approach
+
+Implemented integration testing with `Vitest + RTL + MSW`. Tested components are GameDetails and TeamCard.
+
+### Test Structure
+
+Test suite is placed in `/test` root folder and vitest settings are in `vitest.config.ts`
+
+### Running Tests
+
+```bash
+# Run tests in watch mode
+npm run test
+```
 
 
 
