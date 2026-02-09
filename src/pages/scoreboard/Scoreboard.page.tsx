@@ -1,4 +1,11 @@
-import { Typography, Box, CircularProgress, Alert, Button, Container } from "@mui/material";
+import {
+  Typography,
+  Box,
+  CircularProgress,
+  Alert,
+  Button,
+  Container,
+} from "@mui/material";
 import Grid from "@mui/material/Grid2";
 import { useSearchParams } from "react-router";
 import { useAppSelector } from "../../store/hooks";
@@ -9,9 +16,11 @@ import { TeamDetails } from "../../components/TeamDetails/TeamDetails";
 import type { Game } from "../../types";
 
 const Scoreboard = () => {
-  const selectedLeague = useAppSelector((state) => state.scoreboard.selectedLeague);
+  const selectedLeague = useAppSelector(
+    (state) => state.scoreboard.selectedLeague,
+  );
   const [searchParams, setSearchParams] = useSearchParams();
-  const teamIdFromUrl = searchParams.get('teamId');
+  const teamIdFromUrl = searchParams.get("teamId");
 
   const { teams } = useTeams();
   const selectedTeam = teams.find((t) => t.team.id === teamIdFromUrl);
@@ -23,7 +32,7 @@ const Scoreboard = () => {
     isFetching,
     period,
     loadPreviousMonth,
-    loadNextMonth
+    loadNextMonth,
   } = useScoreboard();
 
   const monthRanges = getMonthRanges(period.pastMonths, period.futureMonths);
@@ -45,7 +54,9 @@ const Scoreboard = () => {
       {selectedLeague && (
         <>
           {showLoadingIndicator && (
-            <Box sx={{ display: "flex", justifyContent: "center", mt: 2, mb: 2 }}>
+            <Box
+              sx={{ display: "flex", justifyContent: "center", mt: 2, mb: 2 }}
+            >
               <CircularProgress size={24} />
             </Box>
           )}
@@ -58,14 +69,20 @@ const Scoreboard = () => {
 
           {showContent && (
             <>
-              <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
-                <Typography variant="h6">
-                  Games Found: {totalGames}
-                </Typography>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  mb: 2,
+                }}
+              >
+                <Typography variant="h6">Games Found: {totalGames}</Typography>
                 {monthRanges.length > 0 && (
                   <Typography>
                     {monthRanges[0].label}
-                    {monthRanges.length > 1 && ` - ${monthRanges[monthRanges.length - 1].label}`}
+                    {monthRanges.length > 1 &&
+                      ` - ${monthRanges[monthRanges.length - 1].label}`}
                   </Typography>
                 )}
               </Box>
@@ -82,11 +99,19 @@ const Scoreboard = () => {
 
               {allGames.length === 0 && !isFetching && (
                 <Alert severity="info" sx={{ mt: 2, mb: 3 }}>
-                  No games found for {selectedLeague.title} in the selected months
+                  No games found for {selectedLeague.title} in the selected
+                  months
                 </Alert>
               )}
 
-              <Box sx={{ display: "flex", justifyContent: "center", gap: 2, mt: 3 }}>
+              <Box
+                sx={{
+                  display: "flex",
+                  justifyContent: "center",
+                  gap: 2,
+                  mt: 3,
+                }}
+              >
                 <Button
                   variant="outlined"
                   onClick={loadPreviousMonth}

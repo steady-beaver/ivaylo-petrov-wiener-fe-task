@@ -1,7 +1,7 @@
 import { Refine } from "@refinedev/core";
 import routerProvider, { NavigateToResource } from "@refinedev/react-router";
 import { BrowserRouter, Route, Routes, Outlet } from "react-router";
-import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 import {
   ThemedLayout,
@@ -20,7 +20,9 @@ import { Scoreboard, League, Teams } from "./pages";
 import { useAppSelector } from "./store/hooks";
 
 function AppContent() {
-  const selectedLeague = useAppSelector((state) => state.scoreboard.selectedLeague);
+  const selectedLeague = useAppSelector(
+    (state) => state.scoreboard.selectedLeague,
+  );
 
   return (
     <Refine
@@ -34,20 +36,28 @@ function AppContent() {
             icon: <SportsBasketballIcon />,
           },
         },
-        ...(selectedLeague ? [{
-          name: "scoreboard",
-          list: "/scoreboard",
-          meta: {
-            icon: <ScoreboardIcon />,
-          },
-        }] : []),
-        ...(selectedLeague ? [{
-          name: "teams",
-          list: "/teams",
-          meta: {
-            icon: <GroupsIcon />,
-          },
-        }] : []),
+        ...(selectedLeague
+          ? [
+              {
+                name: "scoreboard",
+                list: "/scoreboard",
+                meta: {
+                  icon: <ScoreboardIcon />,
+                },
+              },
+            ]
+          : []),
+        ...(selectedLeague
+          ? [
+              {
+                name: "teams",
+                list: "/teams",
+                meta: {
+                  icon: <GroupsIcon />,
+                },
+              },
+            ]
+          : []),
       ]}
       options={{
         syncWithLocation: true,

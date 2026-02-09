@@ -1,26 +1,27 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { League } from '../pages/scoreboard/Scoreboard.model';
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { League } from "../pages/scoreboard/Scoreboard.model";
 
 interface ScoreboardState {
-    selectedLeague: League | null;
+  selectedLeague: League | null;
 }
 
 const initialState: ScoreboardState = {
-    selectedLeague: null,
+  selectedLeague: null,
 };
 
 export const scoreboardSlice = createSlice({
-    name: 'scoreboard',
-    initialState,
-    reducers: {
-        setSelectedLeague: (state, action: PayloadAction<League>) => {
-            state.selectedLeague = action.payload;
-        },
-        clearSelectedLeague: (state) => {
-            state.selectedLeague = null;
-        },
+  name: "scoreboard",
+  initialState,
+  reducers: {
+    setSelectedLeague: (state, action: PayloadAction<League>) => {
+      state.selectedLeague = action.payload;
     },
+    clearSelectedLeague: (state) => {
+      state.selectedLeague = null;
+    },
+  },
 });
 
-export const { setSelectedLeague, clearSelectedLeague } = scoreboardSlice.actions;
+export const { setSelectedLeague, clearSelectedLeague } =
+  scoreboardSlice.actions;
 export default scoreboardSlice.reducer;

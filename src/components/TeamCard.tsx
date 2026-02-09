@@ -1,4 +1,10 @@
-import { Card, CardContent, Box, Typography, CardActionArea } from "@mui/material";
+import {
+  Card,
+  CardContent,
+  Box,
+  Typography,
+  CardActionArea,
+} from "@mui/material";
 import type { TeamItem } from "../types";
 
 interface TeamCardProps {
