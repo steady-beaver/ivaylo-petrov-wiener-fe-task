@@ -10,11 +10,69 @@ import {
   useNotificationProvider,
   RefineSnackbarProvider,
 } from "@refinedev/mui";
-import CssBaseline from "@mui/material/CssBaseline";
-import GlobalStyles from "@mui/material/GlobalStyles";
+import { CssBaseline, GlobalStyles } from "@mui/material";
 import { ThemeProvider } from "@mui/material/styles";
+import SportsBasketballIcon from "@mui/icons-material/SportsBasketball";
+import ScoreboardIcon from "@mui/icons-material/Scoreboard";
+import GroupsIcon from "@mui/icons-material/Groups";
 
-import { ScoreboardList } from "./pages/scoreboard";
+import { Scoreboard, League, Teams } from "./pages";
+import { useAppSelector } from "./store/hooks";
+
+function AppContent() {
+  const selectedLeague = useAppSelector((state) => state.scoreboard.selectedLeague);
+
+  return (
+    <Refine
+      routerProvider={routerProvider}
+      notificationProvider={useNotificationProvider}
+      resources={[
+        {
+          name: "league",
+          list: "/league",
+          meta: {
+            icon: <SportsBasketballIcon />,
+          },
+        },
+        ...(selectedLeague ? [{
+          name: "scoreboard",
+          list: "/scoreboard",
+          meta: {
+            icon: <ScoreboardIcon />,
+          },
+        }] : []),
+        ...(selectedLeague ? [{
+          name: "teams",
+          list: "/teams",
+          meta: {
+            icon: <GroupsIcon />,
+          },
+        }] : []),
+      ]}
+      options={{
+        syncWithLocation: true,
+        disableTelemetry: true,
+      }}
+    >
+      <Routes>
+        <Route
+          element={
+            <ThemedLayout>
+              <Outlet />
+            </ThemedLayout>
+          }
+        >
+          <Route index element={<NavigateToResource resource="league" />} />
+          <Route path="/scoreboard" element={<Scoreboard />} />
+          <Route path="/league" element={<League />} />
+          <Route path="/teams" element={<Teams />} />
+          <Route path="*" element={<ErrorComponent />} />
+        </Route>
+      </Routes>
+      <ReactQueryDevtools initialIsOpen={false} />
+    </Refine>
+  );
+}
 
 export default function App() {
   return (
@@ -23,35 +81,7 @@ export default function App() {
         <CssBaseline />
         <GlobalStyles styles={{ html: { WebkitFontSmoothing: "auto" } }} />
         <RefineSnackbarProvider>
-          <Refine
-            routerProvider={routerProvider}
-            notificationProvider={useNotificationProvider}
-            resources={[
-              {
-                name: "scoreboard",
-                list: "/scoreboard",
-              },
-            ]}
-            options={{
-              syncWithLocation: true,
-              disableTelemetry: true,
-            }}
-          >
-            <Routes>
-              <Route
-                element={
-                  <ThemedLayout>
-                    <Outlet />
-                  </ThemedLayout>
-                }
-              >
-                <Route index element={<NavigateToResource resource="scoreboard" />} />
-                <Route path="/scoreboard" element={<ScoreboardList />} />
-                <Route path="*" element={<ErrorComponent />} />
-              </Route>
-            </Routes>
-            <ReactQueryDevtools initialIsOpen={false} />
-          </Refine>
+          <AppContent />
         </RefineSnackbarProvider>
       </ThemeProvider>
     </BrowserRouter>

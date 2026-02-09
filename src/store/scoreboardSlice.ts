@@ -1,5 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
-import { League } from '../pages/scoreboard/model';
+import { League } from '../pages/scoreboard/Scoreboard.model';
 
 interface ScoreboardState {
     selectedLeague: League | null;
